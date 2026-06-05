@@ -1,0 +1,6 @@
+{
+  "name": "GR. Global Academy",
+  "description": "Professional school website for GR. Global Academy featuring high-fidelity information, inquiry forms, dynamic content management, and a complete administrative dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

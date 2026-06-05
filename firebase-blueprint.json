@@ -1,0 +1,119 @@
+{
+  "entities": {
+    "Inquiry": {
+      "title": "School Inquiry",
+      "description": "An online inquiry submitted by a prospective student or parent.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "studentName": { "type": "string" },
+        "dateOfBirth": { "type": "string", "format": "date" },
+        "currentClass": { "type": "string" },
+        "parentName": { "type": "string" },
+        "mobileNumber": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "classApplyingFor": { "type": "string" },
+        "address": { "type": "string" },
+        "message": { "type": "string" },
+        "status": { "type": "string", "enum": ["New", "Contacted", "Closed"] },
+        "adminNotes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentName", "dateOfBirth", "parentName", "mobileNumber", "email", "classApplyingFor", "status"]
+    },
+    "Admission": {
+      "title": "Admission Application",
+      "description": "A full admission application submitted online by a parent.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "studentName": { "type": "string" },
+        "dateOfBirth": { "type": "string", "format": "date" },
+        "gender": { "type": "string" },
+        "classApplyingFor": { "type": "string" },
+        "previousSchool": { "type": "string" },
+        "parentName": { "type": "string" },
+        "mobileNumber": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "address": { "type": "string" },
+        "requiredDocuments": { "type": "array" },
+        "status": { "type": "string", "enum": ["Pending", "Approved", "Rejected"] },
+        "adminNotes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentName", "dateOfBirth", "gender", "classApplyingFor", "parentName", "mobileNumber", "email", "address", "status"]
+    },
+    "CMSContent": {
+      "title": "Editable Content",
+      "description": "Text content on the website sections editable via the Admin CMS.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "heroHeadline": { "type": "string" },
+        "heroSubheadline": { "type": "string" },
+        "aboutText": { "type": "string" },
+        "vision": { "type": "string" },
+        "mission": { "type": "string" },
+        "principalMessage": { "type": "string" },
+        "contactEmail": { "type": "string" },
+        "contactPhone": { "type": "string" },
+        "contactAddress": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["heroHeadline", "heroSubheadline", "aboutText", "contactEmail", "contactPhone", "contactAddress"]
+    },
+    "NewsEvent": {
+      "title": "News & Event Item",
+      "description": "A news or event announcement shown to users.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "date": { "type": "string" },
+        "type": { "type": "string", "enum": ["News", "Event"] },
+        "content": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "date", "type", "content", "imageUrl"]
+    },
+    "GalleryItem": {
+      "title": "Gallery Asset",
+      "description": "An image or video path shown in the gallery.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string", "enum": ["Events", "Campus", "Sports", "Cultural"] },
+        "imageUrl": { "type": "string" },
+        "videoUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "imageUrl"]
+    }
+  },
+  "firestore": {
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/Inquiry" },
+      "description": "Prospect parent and student inquiries."
+    },
+    "/admissions/{admissionId}": {
+      "schema": { "$ref": "#/entities/Admission" },
+      "description": "Full school admission forms submitted."
+    },
+    "/cms_content/{contentId}": {
+      "schema": { "$ref": "#/entities/CMSContent" },
+      "description": "Live customisable text for the homepage, about and principal letters."
+    },
+    "/news_events/{itemId}": {
+      "schema": { "$ref": "#/entities/NewsEvent" },
+      "description": "School announcement updates and dynamic items."
+    },
+    "/gallery_items/{galleryId}": {
+      "schema": { "$ref": "#/entities/GalleryItem" },
+      "description": "Media elements showcasing the school life."
+    }
+  }
+}
